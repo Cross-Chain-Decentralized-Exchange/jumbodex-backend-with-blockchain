@@ -7,20 +7,20 @@ const activeListeners = {};
 
 /**
  * Listen to TokenLocked events on a given source chain.
- * When triggered, initiate mint on JumboChain via bridgeService.
+ * When triggered, initiate mint on JumboChain via bridgeService with nonce tracking.
  * 
- * @param {string} chainKey - e.g., 'bsc', 'polygon', etc.
+ * @param {string} chainKey - e.g., 'bsc', 'polygon', 'arbitrum'
  */
 async function listenToTokenLocked(chainKey) {
   const config = chains[chainKey];
   if (!config?.rpc || !config?.contracts?.bridgeVault) {
-    throw new Error(`Missing config for chain ${chainKey}`);
+    throw new Error(`Missing RPC or bridgeVault config for chain: ${chainKey}`);
   }
 
   const provider = new ethers.providers.JsonRpcProvider(config.rpc);
   const bridgeVault = new ethers.Contract(config.contracts.bridgeVault, BridgeVaultABI, provider);
 
-  console.log(`📡 Listening for TokenLocked events on ${chainKey}...`);
+  console.log(`📡 Listening to TokenLocked events on ${chainKey}...`);
 
   bridgeVault.on("TokenLocked", async (
     token,
@@ -33,31 +33,47 @@ async function listenToTokenLocked(chainKey) {
     destinationChainId
   ) => {
     try {
-      console.log(`🔔 TokenLocked on ${chainKey}:`, {
-        token, sender, recipient, amount: amount.toString(), nonce: nonce.toString()
+      console.log(`🔔 TokenLocked on ${chainKey}`, {
+        token,
+        sender,
+        recipient,
+        amount: amount.toString(),
+        nonce: nonce.toString()
       });
 
-      const txHash = await bridgeService.mintWrappedToken({
-        originalToken: token,
+      const txHash = await bridgeService.handleTokenLockedEvent({
+        token,
+        sender,
         recipient,
         amount,
+        nonce,
         sourceChainId,
-        nonce
+        destinationChainId
       });
 
-      console.log(`✅ Minted wrapped token on JumboChain | Tx: ${txHash}`);
+      if (txHash) {
+        console.log(`✅ Minted on JumboChain via ${chainKey} | Tx: ${txHash}`);
+      } else {
+        console.log(`⚠️ Duplicate nonce skipped: ${nonce} on ${chainKey}`);
+      }
+
     } catch (err) {
-      console.error(`❌ Failed to mint for nonce ${nonce.toString()} on ${chainKey}:`, err.message);
+      console.error(`❌ Error processing TokenLocked on ${chainKey} [nonce ${nonce}]:`, err.message);
     }
   });
 
   activeListeners[chainKey] = bridgeVault;
 }
 
+/**
+ * Starts listeners for all chains defined in chains.json
+ */
 function startListenersForAllChains() {
   Object.keys(chains).forEach((chainKey) => {
     if (chains[chainKey]?.contracts?.bridgeVault) {
-      listenToTokenLocked(chainKey).catch(console.error);
+      listenToTokenLocked(chainKey).catch((err) => {
+        console.error(`❌ Failed to start listener for ${chainKey}:`, err.message);
+      });
     }
   });
 }
@@ -65,4 +81,3 @@ function startListenersForAllChains() {
 module.exports = {
   startListenersForAllChains
 };
-
