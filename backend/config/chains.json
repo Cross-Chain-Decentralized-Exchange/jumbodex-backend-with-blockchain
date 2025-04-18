@@ -1,1 +1,30 @@
+{
+  "jumbochain": {
+    "rpc": "https://rpc.jumbochain.org",
+    "contracts": {
+      "jumboBridge": "0xYourJumboBridgeAddress",
+      "staking": "0xYourStakingContractAddress"
+    }
+  },
+  "bsc": {
+    "rpc": "https://bsc-dataseed.binance.org",
+    "contracts": {
+      "bridgeVault": "0xYourBSCBridgeVaultAddress"
+    }
+  },
+  "polygon": {
+    "rpc": "https://polygon-rpc.com",
+    "contracts": {
+      "bridgeVault": "0xYourPolygonBridgeVaultAddress"
+    }
+  },
+  "arbitrum": {
+    "rpc": "https://arb1.arbitrum.io/rpc",
+    "contracts": {
+      "bridgeVault": "0xYourArbitrumBridgeVaultAddress"
+    }
+  }
+}
 
+
+#Please update the relevant data
