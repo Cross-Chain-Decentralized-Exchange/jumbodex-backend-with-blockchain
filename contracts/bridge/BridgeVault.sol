@@ -14,7 +14,6 @@ contract BridgeVault is Ownable {
         uint256 nonce;
     }
 
-    // Events
     event TokenLocked(
         address indexed token,
         address indexed sender,
@@ -29,16 +28,18 @@ contract BridgeVault is Ownable {
     uint256 public immutable sourceChainId;
     uint256 public destinationChainId;
     uint256 public currentNonce;
+    
     mapping(uint256 => LockRecord) public lockRecords;
-
     mapping(address => bool) public supportedTokens;
+
+    // 🚨 NEW: Mapping for replay protection of unlocks
+    mapping(uint256 => bool) public processedNonces;
 
     constructor(uint256 _sourceChainId, uint256 _destinationChainId) {
         sourceChainId = _sourceChainId;
         destinationChainId = _destinationChainId;
     }
 
-    // Admin can whitelist tokens for bridging
     function addSupportedToken(address token) external onlyOwner {
         supportedTokens[token] = true;
     }
@@ -51,7 +52,6 @@ contract BridgeVault is Ownable {
         require(supportedTokens[token], "Token not supported");
         require(amount > 0, "Amount must be greater than 0");
 
-        // Transfer token from user to vault
         require(IERC20(token).transferFrom(msg.sender, address(this), amount), "Transfer failed");
 
         uint256 nonce = ++currentNonce;
@@ -71,9 +71,15 @@ contract BridgeVault is Ownable {
         );
     }
 
-    // Admin emergency function to withdraw tokens
+    // 🚧 Placeholder for Phase 2 unlock flow:
+    function unlockToken(address token, address to, uint256 amount, uint256 nonce) external onlyOwner {
+        require(!processedNonces[nonce], "Nonce already used");
+        processedNonces[nonce] = true;
+
+        require(IERC20(token).transfer(to, amount), "Unlock failed");
+    }
+
     function emergencyWithdraw(address token, uint256 amount, address to) external onlyOwner {
         require(IERC20(token).transfer(to, amount), "Withdraw failed");
     }
 }
-
