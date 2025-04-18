@@ -1,1 +1,47 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Hardhat build artifacts
+artifacts/
+cache/
+typechain/
+coverage/
+
+# Compiled contracts and temporary files
+*.tsbuildinfo
+*.tmp
+*.temp
+
+# VSCode or JetBrains IDE
+.vscode/
+.idea/
+
+# Test outputs
+coverage/
+test-results/
+gas-report.txt
+
+# Ignore uploads or downloaded reports
+downloads/
+mnt/data/
+*.pdf
+
+# Ignore MongoDB database dumps (optional)
+dump/
 
