@@ -4,9 +4,12 @@ pragma solidity ^0.8.24;
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 
-contract BridgeVault is Ownable {
+
+contract BridgeVault is Ownable(msg.sender) {
     using ECDSA for bytes32;
+    using MessageHashUtils for bytes32;
 
     struct LockRecord {
         address token;

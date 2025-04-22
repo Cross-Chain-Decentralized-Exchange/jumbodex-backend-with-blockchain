@@ -4,8 +4,6 @@
   "description": "Cross-chain bridge and staking backend for JumboChain DEX 2.0",
   "main": "src/index.js",
   "scripts": {
-    "dev": "nodemon src/index.js",
-    "start": "node src/index.js",
     "test": "npx hardhat test",
     "compile": "npx hardhat compile"
   },
@@ -21,20 +19,11 @@
   "dependencies": {
     "@nomicfoundation/hardhat-toolbox": "^3.0.0",
     "@nomiclabs/hardhat-ethers": "^2.2.3",
-    "axios": "^1.5.1",
-    "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
-    "ethers": "^6.10.0",
-    "express": "^4.18.2",
-    "jsonwebtoken": "^9.0.1",
-    "mongoose": "^7.5.0",
-    "morgan": "^1.10.0"
+    "@openzeppelin/contracts": "^5.3.0"
   },
   "devDependencies": {
     "chai": "^4.3.7",
-    "mocha": "^10.2.0",
-    "nodemon": "^3.0.2",
-    "hardhat": "^2.20.2"
+    "hardhat": "^2.23.0",
+    "mocha": "^10.2.0"
   }
 }
-

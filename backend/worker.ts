@@ -1,5 +1,7 @@
-require("dotenv").config();
-const { startListenersForAllChains } = require("./src/utils/eventListener");
+import  startListenersForAllChains from "./src/utils/eventListener";
+import { configDotenv } from "dotenv";
+
+configDotenv();
 
 console.log("🔁 JumboBridge Relayer Worker Starting...");
 console.log("🟢 Environment:", process.env.NODE_ENV || "development");
@@ -18,7 +20,7 @@ console.log("🟢 Environment:", process.env.NODE_ENV || "development");
 
     console.log("📡 Bridge event listeners initialized.");
   } catch (err) {
-    console.error("❌ Worker startup error:", err.message);
+    console.error("❌ Worker startup error:", err);
     process.exit(1);
   }
 })();

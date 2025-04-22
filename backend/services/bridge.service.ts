@@ -1,25 +1,20 @@
-const { ethers } = require("ethers");
-const JumboBridgeABI = require("../abi/JumboBridge.json"); // ABI of deployed JumboBridge
-const chains = require("../../config/chains.json"); // chain configs (RPC, contract addresses)
-const UserBridgeStats = require("../models/UserBridgeStats");
+import {abi as JumboBridgeABI} from "../../hardhat/artifacts/contracts/bridge/JumboBridge.sol/JumboBridge.json"; 
+import chains from "../src/config/chains.json";
+import UserBridgeStats from "../models/userBridgeStats.model";
+import { configDotenv } from "dotenv";
+import getContractInstance from "../src/utils/utilities/generateContractInstance";
 
-const provider = new ethers.providers.JsonRpcProvider(chains.jumbochain.rpc);
-const bridgeContract = new ethers.Contract(
-  chains.jumbochain.contracts.jumboBridge,
-  JumboBridgeABI,
-  provider
-);
+configDotenv();
 
-// Use environment-secured signer
-const signer = new ethers.Wallet(process.env.JUMBO_RELAYER_PK, provider);
-const bridgeWithSigner = bridgeContract.connect(signer);
 
-/**
- * Mint wrapped token on JumboChain
- */
-exports.mintWrappedToken = async ({ originalToken, recipient, amount, sourceChainId, nonce }) => {
+
+export const mintWrappedTokenService = async ({ originalToken, recipient, amount, sourceChainId, nonce }: {originalToken: `0x${string}`, recipient: `0x${string}`, amount: bigint, sourceChainId: number, nonce: number}) => {
   try {
-    const tx = await bridgeWithSigner.mintWrappedToken(
+
+  const contract = await getContractInstance(chains.jumbochain.contracts.jumboBridge, JumboBridgeABI);
+
+
+    const tx = await contract!.mintWrappedToken(
       originalToken,
       recipient,
       amount,
@@ -35,12 +30,12 @@ exports.mintWrappedToken = async ({ originalToken, recipient, amount, sourceChai
   }
 };
 
-/**
- * Burn wrapped token on JumboChain
- */
-exports.burnWrappedToken = async ({ wrappedToken, amount, destination, targetChainId }) => {
+export const burnWrappedTokenService = async ({ wrappedToken, amount, destination, targetChainId }: {wrappedToken: `0x${string}`, amount: bigint, destination: `0x${string}` , targetChainId: number}) => {
   try {
-    const tx = await bridgeWithSigner.burnWrappedToken(
+
+  const contract = await getContractInstance(chains.jumbochain.contracts.jumboBridge, JumboBridgeABI);
+
+    const tx = await contract!.burnWrappedToken(
       wrappedToken,
       amount,
       destination,
@@ -55,10 +50,8 @@ exports.burnWrappedToken = async ({ wrappedToken, amount, destination, targetCha
   }
 };
 
-/**
- * Get bridge transaction status by nonce
- */
-exports.getBridgeStatus = async (nonce) => {
+
+export const getBridgeStatusService = async (nonce: number): Promise<{nonce:number, status:string, updatedAt: string}> => {
   try {
     // Placeholder: Replace with DB lookup or actual status query if needed
     return {
@@ -72,10 +65,8 @@ exports.getBridgeStatus = async (nonce) => {
   }
 };
 
-/**
- * Sync nonce from TokenLocked event and mint wrapped token on JumboChain
- */
-exports.handleTokenLockedEvent = async ({
+
+export const handleTokenLockedEvent = async ({
   token,
   sender,
   recipient,
@@ -83,7 +74,7 @@ exports.handleTokenLockedEvent = async ({
   nonce,
   sourceChainId,
   destinationChainId
-}) => {
+}: {token: `0x${string}`, sender: `0x${string}`, recipient: `0x${string}`, amount: bigint, nonce: number, sourceChainId: number, destinationChainId: number}): Promise<void> => {
   try {
     const existing = await UserBridgeStats.findOne({ userAddress: recipient });
 
@@ -93,7 +84,7 @@ exports.handleTokenLockedEvent = async ({
     }
 
     // Mint wrapped token
-    const txHash = await exports.mintWrappedToken({
+    const txHash = await mintWrappedTokenService({
       originalToken: token,
       recipient,
       amount,
@@ -121,7 +112,6 @@ exports.handleTokenLockedEvent = async ({
     console.log(`📝 Nonce ${nonce} recorded for user ${recipient}`);
     return txHash;
   } catch (err) {
-    console.error(`❌ Failed to handleTokenLockedEvent for nonce ${nonce}:`, err.message);
-    throw err;
+    console.error(`❌ Failed to handleTokenLockedEvent for nonce ${nonce}: ${err}`);
   }
 };

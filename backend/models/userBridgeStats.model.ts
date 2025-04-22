@@ -1,13 +1,14 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
+import { UserBridgeStats } from "../types/types";
 
-const userBridgeStatsSchema = new mongoose.Schema({
+const userBridgeStatsSchema = new mongoose.Schema<UserBridgeStats>({
   userAddress: {
     type: String,
     required: true,
     index: true
   },
   totalBridged: {
-    type: String, // Store as string for BigNumber compatibility
+    type: String, 
     default: "0"
   },
   lastToken: {
@@ -27,14 +28,16 @@ const userBridgeStatsSchema = new mongoose.Schema({
   },
   lastUpdated: {
     type: Date,
-    default: Date.now
-  }
+    default: Date.now()
+  },
 
   lastProcessedNonce: {
   type: Number,
   default: 0
 }
-});
+}, {timestamps: true});
 
-module.exports = mongoose.model("UserBridgeStats", userBridgeStatsSchema);
+const UserBridgeStats = mongoose.model<UserBridgeStats>("UserBridgeStat", userBridgeStatsSchema);
+
+export default UserBridgeStats;
 

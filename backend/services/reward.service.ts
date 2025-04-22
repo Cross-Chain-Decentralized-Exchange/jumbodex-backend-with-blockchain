@@ -1,8 +1,9 @@
-const { ethers } = require("ethers");
+import {ethers} from "ethers";
 const StakingContractABI = require("../abi/StakingContract.json"); // ABI for LP staking reward contract
-const chains = require("../../config/chains.json");
+import {} from "../../../hardhat/artifacts/contracts/"
+import chains from "../src/config/chains.json";
 
-const provider = new ethers.providers.JsonRpcProvider(chains.jumbochain.rpc);
+const provider = new ethers.JsonRpcProvider(chains.jumbochain.rpc);
 
 const stakingContract = new ethers.Contract(
   chains.jumbochain.contracts.staking,
@@ -13,32 +14,31 @@ const stakingContract = new ethers.Contract(
 /**
  * Get pending rewards for a user for a specific LP token.
  */
-exports.getPendingRewards = async (userAddress, lpToken) => {
+export const getPendingRewards = async (userAddress: `0x${string}`, lpToken: `0x${string}`): Promise<{lpToken: `0x${string}`, user:`0x${string}`, pending: string} | void> => {
   try {
     const rewards = await stakingContract.pendingRewards(lpToken, userAddress);
     return {
       lpToken,
       user: userAddress,
-      pending: ethers.utils.formatUnits(rewards, 18)
+      pending: ethers.formatUnits(rewards, 18)
     };
   } catch (err) {
     console.error("❌ Error in getPendingRewards:", err);
-    throw err;
   }
 };
 
 /**
  * Get full staking summary for a user (balance + pending rewards)
  */
-exports.getRewardSummary = async (userAddress) => {
+export const getRewardSummary = async (userAddress: `0x${string}`): Promise<{user: `0x${string}`, summary: string} | void> => {
   try {
     // NOTE: This assumes the contract has a method like `getUserStakeInfo`
     const [lpTokens, stakes, rewards] = await stakingContract.getUserStakeInfo(userAddress);
 
-    const summary = lpTokens.map((lp, i) => ({
+    const summary = lpTokens.map((lp: `0x${string}`, index: number) => ({
       lpToken: lp,
-      staked: ethers.utils.formatUnits(stakes[i], 18),
-      pendingRewards: ethers.utils.formatUnits(rewards[i], 18)
+      staked: ethers.formatUnits(stakes[index], 18),
+      pendingRewards: ethers.formatUnits(rewards[index], 18)
     }));
 
     return {
@@ -47,14 +47,14 @@ exports.getRewardSummary = async (userAddress) => {
     };
   } catch (err) {
     console.error("❌ Error in getRewardSummary:", err);
-    throw err;
+
   }
 };
 
 /**
  * Claim earned rewards (JNFTC / project tokens)
  */
-exports.claimRewards = async (userPrivateKey) => {
+export const claimRewards = async (userPrivateKey: string): Promise<void> => {
   try {
     const signer = new ethers.Wallet(userPrivateKey, provider);
     const contractWithSigner = stakingContract.connect(signer);

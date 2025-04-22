@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "../Wrappers/WrappedERC20.sol";
+import "./Wrappers/WrappedERC20.sol";
 
 contract JumboBridge is Ownable {
     mapping(address => address) public originalToWrapped;
@@ -18,6 +18,8 @@ contract JumboBridge is Ownable {
         require(authorizedRelayers[msg.sender], "Not authorized relayer");
         _;
     }
+
+    constructor() Ownable(msg.sender) {}
 
     function setRelayer(address relayer, bool isActive) external onlyOwner {
         authorizedRelayers[relayer] = isActive;
