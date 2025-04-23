@@ -13,7 +13,6 @@ export const mintWrappedTokenService = async ({ originalToken, recipient, amount
 
   const contract = await getContractInstance(chains.jumbochain.contracts.jumboBridge, JumboBridgeABI);
 
-
     const tx = await contract!.mintWrappedToken(
       originalToken,
       recipient,
@@ -110,6 +109,7 @@ export const handleTokenLockedEvent = async ({
     );
 
     console.log(`📝 Nonce ${nonce} recorded for user ${recipient}`);
+
     return txHash;
   } catch (err) {
     console.error(`❌ Failed to handleTokenLockedEvent for nonce ${nonce}: ${err}`);

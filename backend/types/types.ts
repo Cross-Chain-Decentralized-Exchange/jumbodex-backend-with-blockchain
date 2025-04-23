@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import { Request } from "express";
+import {Document} from "mongoose";
 
 export interface ChainConfig {
     rpc: string;
@@ -14,7 +15,7 @@ export interface AuthenticatedUser extends Request{
 }
 
 
-export interface UserBridgeStats{
+export interface UserBridgeStats extends Document{
 
     userAddress: String,
     totalBridged: String,
@@ -27,6 +28,22 @@ export interface UserBridgeStats{
     lastProcessedNonce: number
 
 }
+
+
+export interface EventDetails{
+
+  token: `0x${string}`,
+  sender: `0x${string}`,
+  recipient: `0x${string}`,
+  amount: bigint,
+  nonce: number,
+  timestamp: string,
+  sourceChainId: number,
+  destinationChainId: number
+
+}
+
+
 
 
 

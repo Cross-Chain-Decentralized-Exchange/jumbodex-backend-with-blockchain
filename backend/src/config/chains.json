@@ -2,8 +2,7 @@
   "jumbochain": {
     "rpc": "https://testnode.jumbochain.org",
     "contracts": {
-      "jumboBridge": "0x82cb1D7b98684c3c85A95D5d4F4117e66fFA004c",
-      "staking": "0xYourStakingContractAddress"
+      "jumboBridge": "0x2eDE897a24976201f6cfF1eFb61a4AaBaDA543c8"
     }
   },
 
@@ -17,6 +16,8 @@
     }
 
   }
+
+
 }
 
 

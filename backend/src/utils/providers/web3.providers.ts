@@ -1,6 +1,6 @@
 import {ethers} from "ethers";
-import rawChains from "../../src/config/chains.json";
-import { ChainConfig } from "../../types/types";
+import rawChains from "../../config/chains.json";
+import { ChainConfig } from "../../../types/types";
 
 type ChainsConfig = Record<string, ChainConfig>;
 

@@ -1,4 +1,4 @@
-import  startListenersForAllChains from "./src/utils/eventListener";
+import  startListenersForAllChains from "./src/utils/listeners/event.listener";
 import { configDotenv } from "dotenv";
 
 configDotenv();

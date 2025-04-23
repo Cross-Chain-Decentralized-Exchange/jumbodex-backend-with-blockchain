@@ -1,6 +1,6 @@
 import app from "./src/app";
 import { configDotenv } from "dotenv";
-import startListenersForAllChains  from "./src/utils/eventListener";
+import startListenersForAllChains  from "./src/utils/listeners/event.listener";
 import connectionWithMongo from "./connection/connection";
 
 configDotenv();
@@ -14,7 +14,7 @@ app.listen(PORT, () => {
 });
 
 
-startListenersForAllChains();
+setInterval(() => startListenersForAllChains(), 10000);
   
 
 

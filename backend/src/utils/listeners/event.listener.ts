@@ -1,15 +1,13 @@
-import {ethers} from "ethers";
-import {abi as BridgeVaultABI} from "../../../hardhat/artifacts/contracts/bridge/BridgeVault.sol/BridgeVault.json";
-import {handleTokenLockedEvent} from "../../services/bridge.service";
-import rawChains from "../../src/config/chains.json";
-import { ChainConfig } from "../../types/types";
+import rawChains from "../../config/chains.json";
+import { ChainConfig} from "../../../types/types";
+import listenToBurnEvents from "./burn.listener";
+import listenToTokenLocked from "./locked.listener";
 
 
 type ChainsConfig = Record<string, ChainConfig>;
 
 const chains: ChainsConfig = rawChains;
 
-const activeListeners: Record<string, ethers.Contract> = {};
 
 
 /**
@@ -20,76 +18,27 @@ const activeListeners: Record<string, ethers.Contract> = {};
  */
 
 
-const listenToTokenLocked = (chainKey: string): Promise<void> => {
-  const config = chains[chainKey];
-  if (!config?.rpc || !config?.contracts?.bridgeVault) {
-    return Promise.reject(new Error(`Missing RPC or bridgeVault config for chain: ${chainKey}`));
-  }
-
-  const provider = new ethers.JsonRpcProvider(config.rpc);
-  const bridgeVault = new ethers.Contract(config.contracts.bridgeVault, BridgeVaultABI, provider);
-
-  console.log(`📡 Listening to TokenLocked events on ${chainKey}...`);
-
-  bridgeVault.on("TokenLocked", async (
-    token,
-    sender,
-    recipient,
-    amount,
-    nonce,
-    timestamp,
-    sourceChainId,
-    destinationChainId
-  ) => {
-    try {
-      console.log(`🔔 TokenLocked on ${chainKey}`, {
-        token,
-        sender,
-        recipient,
-        amount: amount.toString(),
-        nonce: nonce.toString()
-      });
-
-      const txHash = await handleTokenLockedEvent({
-        token,
-        sender,
-        recipient,
-        amount,
-        nonce,
-        sourceChainId,
-        destinationChainId
-      });
-
-      if (txHash!) {
-        console.log(`✅ Minted on JumboChain via ${chainKey} | Tx: ${txHash}`);
-      } else {
-        console.log(`⚠️ Duplicate nonce skipped: ${nonce} on ${chainKey}`);
-      }
-
-    } catch (err) {
-      console.error(`❌ Error processing TokenLocked on ${chainKey} [nonce ${nonce}]:`, err);
-    }
-  });
-
-  activeListeners[chainKey] = bridgeVault;
-
-  return Promise.resolve();
-}
 
 
 const startListenersForAllChains = (): void => {
 
   try {
 
-    Object.keys(chains).forEach((chainKey) => {
+    Object.keys(chains).forEach(async(chainKey) => {
 
       if (chains[chainKey]?.contracts?.bridgeVault) {
 
-        listenToTokenLocked(chainKey).catch((err) => {
+        await listenToTokenLocked(chainKey).catch((err) => {
 
           console.error(`❌ Failed to start listener for ${chainKey}:`, err.message);
 
         });
+
+        await listenToBurnEvents().catch((err) => {
+
+          console.log("❌ Failed to start listener for Burn Events", err)
+
+        })
       }
     });
     
@@ -100,7 +49,6 @@ const startListenersForAllChains = (): void => {
   }
   
 }
-
 
 
 
@@ -207,3 +155,94 @@ export default startListenersForAllChains;
 //     console.log("❌ Error starting listeners:", error);
 //   }
 // };
+
+
+/* bridgeVault.on("TokenLocked", async (
+  token,
+  sender,
+  recipient,
+  amount,
+  nonce,
+  timestamp,
+  sourceChainId,
+  destinationChainId
+) => {
+  try {
+    console.log(`🔔 TokenLocked on ${chainKey}`, {
+      token,
+      sender,
+      recipient,
+      amount: amount.toString(),
+      nonce: nonce.toString()
+    });
+
+
+
+    // const txHash = await handleTokenLockedEvent({
+    //   token,
+    //   sender,
+    //   recipient,
+    //   amount,
+    //   nonce,
+    //   sourceChainId,
+    //   destinationChainId
+    // });
+
+    // if (txHash!) {
+    //   console.log(`✅ Minted on JumboChain via ${chainKey} | Tx: ${txHash}`);
+    // } else {
+    //   console.log(`⚠️ Duplicate nonce skipped: ${nonce} on ${chainKey}`);
+    // }
+
+  } catch (err) {
+    console.error(`❌ Error processing TokenLocked on ${chainKey} [nonce ${nonce}]:`, err);
+  }
+});*/
+
+
+
+
+  // const listenToTokenLocked = async(chainKey: string): Promise<void> => {
+
+  //   try {
+      
+  //     // const contract = await getContractInstance(rawChains?.flow?.contracts?.bridgeVault, BridgeVaultABI);
+
+  //     const config = chains[chainKey];
+
+  //     const provider = new ethers.JsonRpcProvider(config.rpc);
+
+  //     const contract = new ethers.Contract(config.contracts!.bridgeVault, BridgeVaultABI, provider);
+
+  //     await provider.on('debug', (error) => {
+
+  //     console.log(error)
+  //     });
+  //     // contract.on("TokenLocked", (...args) => {
+  //     //   const event = args[args.length - 1]; // full event object is last
+  //     //   const parsedArgs = event.args;
+  
+  //     //   if (!parsedArgs) {
+  //     //     console.warn("⚠️ Event args missing.");
+  //     //     return;
+  //     //   }
+  
+  //     //   console.log("🔒 TokenLocked Event Detected:");
+  //     //   console.log("Token:", parsedArgs[0]);
+  //     //   console.log("Sender:", parsedArgs[1]);
+  //     //   console.log("Recipient:", parsedArgs[2]);
+  //     //   console.log("Amount:", parsedArgs[3].toString());
+  //     //   console.log("Nonce:", parsedArgs[4].toString());
+  //     //   console.log("Timestamp:", parsedArgs[5].toString());
+  //     //   console.log("Source Chain ID:", parsedArgs[6].toString());
+  //     //   console.log("Destination Chain ID:", parsedArgs[7].toString());
+  
+  //     //   // ✅ Do your real-time processing here
+  //     //   // await processEvent(parsedArgs);
+  //     // });
+  
+  //     console.log("✅ Listening for TokenLocked events...");
+  //   } catch (error) {
+  //     console.error("❌ Error setting up listener:", error);
+  //   }
+  // };
