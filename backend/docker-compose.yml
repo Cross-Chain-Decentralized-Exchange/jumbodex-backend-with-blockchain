@@ -1,8 +1,12 @@
 services:
-  mongodb:
-    image: mongo
+
+  backend:
+    build: 
+      context: ./
+      dockerfile: Dockerfile 
     ports:
-      - "27017:27017"
+      - "8000:8000"
     env_file:
-      - ./.env 
+      - ./.env
+
       

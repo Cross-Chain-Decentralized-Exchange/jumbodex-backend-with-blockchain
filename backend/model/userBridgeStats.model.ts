@@ -40,4 +40,3 @@ const userBridgeStatsSchema = new mongoose.Schema<UserBridgeStats>({
 const UserBridgeStats = mongoose.model<UserBridgeStats>("UserBridgeStat", userBridgeStatsSchema);
 
 export default UserBridgeStats;
-

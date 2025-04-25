@@ -1,7 +1,7 @@
 import {ethers} from "ethers";
 import rawChains from "../../../src/config/chains.json";
-import {abi as JumboBridgeABI} from "../../../../hardhat/artifacts/contracts/bridge/JumboBridge.sol/JumboBridge.json";
-import {abi as BridgeVaultABI} from "../../../../hardhat/artifacts/contracts/bridge/BridgeVault.sol/BridgeVault.json";
+import {abi as JumboBridgeABI} from "../ABIs/jumboBridge.json";
+import {abi as BridgeVaultABI} from "../ABIs/bridgeVault.json";
 import { getProvider } from "../providers/web3.providers";
 
 import { configDotenv } from "dotenv";
@@ -25,7 +25,7 @@ const listenToBurnEvents = async(): Promise<void> => {
   contract.on("Burned", async (sender, wrappedToken, amount, destination, targetChainId, event) => {
     try {
       // const nonce = event?.args?.nonce?.toNumber(); // if emitted
-      const nonce = BigInt(5);
+      // const nonce = BigInt(5);
       const burnTxHash = event?.log?.transactionHash;
       const provider = new ethers.JsonRpcProvider(chains["jumbochain"].rpc);
 
@@ -36,9 +36,13 @@ const listenToBurnEvents = async(): Promise<void> => {
       // const {args} = event;
 
       const message = ethers.solidityPackedKeccak256(
-        ["address", "address", "uint256", "uint256", "string", "address"],
-        [originalToken, destination, amount, nonce , burnTxHash, chains["flow"].contracts!.bridgeVault]
+        ["address", "address", "uint256", "string", "address"],
+        [originalToken, destination, amount, burnTxHash, chains["flow"].contracts!.bridgeVault]
       );
+      // const message = ethers.solidityPackedKeccak256(
+      //   ["address", "address", "uint256", "uint256", "string", "address"],
+      //   [originalToken, destination, amount, nonce , burnTxHash, chains["flow"].contracts!.bridgeVault]
+      // );
 
       const wallet = new ethers.Wallet(process.env.JUMBO_RELAYER_PK!);
       // const signature = await wallet.signMessage(ethers.arrayify(message));
@@ -61,7 +65,7 @@ const listenToBurnEvents = async(): Promise<void> => {
         originalToken,
         destination,
         amount,
-        nonce,
+        // nonce,
         burnTxHash,
         signature
       );
