@@ -1,14 +1,34 @@
+# Stage 1: Build
 FROM node:23-slim AS backend-builder
+
 WORKDIR /backend
-COPY package*.json /backend
+
+# Copy only package files first to cache npm install
+COPY package*.json ./
+
+# Install dependencies
 RUN npm install
-COPY . /backend
 
+# Copy full app code (including prisma folder) AFTER install
+COPY . .
 
-FROM node:23
-WORKDIR /currentBackend
-COPY --from=backend-builder /backend /currentBackend
-EXPOSE 8000
+# Generate Prisma client (after schema is copied)
+RUN npx prisma generate
+
+# Optional: Run build if using TS or build step
 RUN npm run build
-CMD [ "npm", "start" ]
 
+
+# Stage 2: Final container
+FROM node:23
+
+WORKDIR /currentBackend
+
+# Copy from builder stage
+COPY --from=backend-builder /backend /currentBackend
+
+# Expose app port
+EXPOSE 8100
+
+# Start app
+CMD ["npm", "start"]
