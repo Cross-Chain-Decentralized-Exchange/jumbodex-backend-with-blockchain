@@ -5,7 +5,7 @@ import startListenersForAllChains  from "./src/utils/listeners/event.listener";
 
 configDotenv();
 
-const PORT: number = Number(process.env.PORT) || 8000;
+const PORT: number = Number(process.env.PORT) || 8100;
 
 app.listen(PORT, () => {
   console.log(`🚀 API server listening on http://localhost:${PORT}`);
