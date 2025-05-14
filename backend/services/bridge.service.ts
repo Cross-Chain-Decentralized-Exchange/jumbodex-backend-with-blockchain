@@ -31,9 +31,10 @@ export const mintWrappedTokenService = async ({ originalToken, recipient, amount
   }
 };
 
-export const burnWrappedTokenService = async ({ wrappedToken, amount, destination, targetChainId }: {wrappedToken: `0x${string}`, amount: bigint, destination: `0x${string}` , targetChainId: number}) => {
+export const burnWrappedTokenService = async ({ wrappedToken, amount, destination, targetChainId }: {wrappedToken: `0x${string}`, amount: string, destination: `0x${string}` , targetChainId: number}) => {
   try {
 
+    console.log(wrappedToken, amount, destination, targetChainId , "from bridge service line 37")
   const contract = await getContractInstance(chains.jumbochain.contracts.jumboBridge, JumboBridgeABI);
 
     const tx = await contract!.burnWrappedToken(
@@ -152,9 +153,15 @@ export const handleTokenLockedEvent = async ({
 
     const prisma = new PrismaClient();
 
-    const existing = await prisma.userBridgeStats.findFirst({
+    // const existing = await prisma.userBridgeStats.findFirst({
+    const existing = await prisma.userBridgeStats.findUnique({
       where: {
-        userAddress: recipient,
+        userAddress_sourceChainId: {
+
+          userAddress: recipient,
+          sourceChainId: sourceChainId
+
+        }
       },
     });
 
@@ -164,7 +171,7 @@ export const handleTokenLockedEvent = async ({
     }
 
 
-    const nonceProcessed = await bridgeContract.processedNonces(nonce);
+    const nonceProcessed = await bridgeContract.processedNonces(sourceChainId, nonce);
     if (nonceProcessed) {
       console.warn(`⚠️ Already processed on-chain: nonce ${nonce} for ${recipient}`);
       return;
@@ -225,7 +232,12 @@ export const handleTokenLockedEvent = async ({
 
     await prisma.userBridgeStats.upsert({
       where: {
-        userAddress: recipient,  // This is the unique field you're using to find the record
+        userAddress_sourceChainId: {
+
+          userAddress: recipient,
+          sourceChainId: sourceChainId
+
+        }
       },
       update: {
         lastProcessedNonce: nonce,

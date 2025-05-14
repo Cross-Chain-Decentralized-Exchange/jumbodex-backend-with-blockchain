@@ -2,7 +2,7 @@
   "jumbochain": {
     "rpc": "https://testnode.jumbochain.org",
     "contracts": {
-      "jumboBridge": "0xF495ce54c4ad24f2d6fec9D91B2eE717E99aC2Fd"
+      "jumboBridge": "0x93E7A8EA5C71cf08CC8C79E9E46bE915b4807310"
     }
   },
 
@@ -12,6 +12,16 @@
     "contracts": {
 
       "bridgeVault": "0x9A888C2B8074994A5A1043859caECF0B2eB9E7ab"
+
+    }
+
+  },
+
+  "usdt": {
+
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "contracts": {
+      "bridgeVault" : "0x1F04CdAA0318f819013bc9DE96B8Dbe1d73DC361"
 
     }
 

@@ -5,6 +5,8 @@ const prisma = new PrismaClient();
 
 export async function getLastBlock(chainKey: string): Promise<number | null> {
 
+  // console.log(process.env.POSTGRESS_CONNECTION_URL)
+
 //   const entry = await BlockTracker.findOne({ chainKey });
     const entry = await prisma.blockTracker.findFirst({
 
