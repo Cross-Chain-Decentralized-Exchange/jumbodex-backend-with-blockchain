@@ -193,7 +193,7 @@ export const handleTokenLockedEvent = async ({
       // 4. Retry ONCE if mint failed (safe backoff)
       await delay(3000);
 
-      const alreadyProcessedAfterFailure = await bridgeContract.processedNonces(nonce);
+      const alreadyProcessedAfterFailure = await bridgeContract.processedNonces(sourceChainId, nonce);
       if (!alreadyProcessedAfterFailure) {
         console.log(`🔁 Retrying mintWrappedToken for nonce ${nonce}...`);
         txHash = await mintWrappedTokenService({
