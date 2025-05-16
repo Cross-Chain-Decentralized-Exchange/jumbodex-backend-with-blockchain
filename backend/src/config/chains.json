@@ -3,7 +3,8 @@
     "rpc": "https://testnode.jumbochain.org",
     "contracts": {
       "jumboBridge": "0x60dAE20773137D59E222e0512BD1dD74521E51A1"
-    }
+    },
+    "chainId": 234
   },
 
   "flow": {
@@ -13,7 +14,8 @@
 
       "bridgeVault": "0x9A888C2B8074994A5A1043859caECF0B2eB9E7ab"
 
-    }
+    },
+    "chainId": 545
 
   },
 
@@ -23,7 +25,8 @@
     "contracts": {
       "bridgeVault" : "0x1F04CdAA0318f819013bc9DE96B8Dbe1d73DC361"
 
-    }
+    },
+    "chainId": 11155111
 
   }
 

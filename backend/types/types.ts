@@ -5,6 +5,7 @@ import {Document} from "mongoose";
 export interface ChainConfig {
     rpc: string;
     contracts?: Record<string, string>;
+    chainId?: number;
 }
 
 
