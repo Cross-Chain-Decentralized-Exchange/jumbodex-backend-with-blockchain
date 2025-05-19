@@ -127,6 +127,8 @@ const listenToBurnEvents = async(): Promise<void> => {
 
       const chainName: string = Object.entries(rawChains)?.find(([_, chain]) => chain?.chainId === targetChainId)?.[0] as string;
 
+      console.log("The chainName we are getting is", chainName);
+
       const message = ethers.solidityPackedKeccak256(
         ["address", "address", "uint256", "string", "address"],
         [originalToken, destination, amount, burnTxHash, chains[chainName].contracts!.bridgeVault]

@@ -12,7 +12,7 @@
     "rpc": "https://testnet.evm.nodes.onflow.org",
     "contracts": {
 
-      "bridgeVault": "0x9A888C2B8074994A5A1043859caECF0B2eB9E7ab"
+      "bridgeVault": "0x1F08BbA7Cbd01636b946c9aAe29631769f9dCa4F"
 
     },
     "chainId": 545
@@ -23,7 +23,7 @@
 
     "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
     "contracts": {
-      "bridgeVault" : "0x1F04CdAA0318f819013bc9DE96B8Dbe1d73DC361"
+      "bridgeVault" : "0xE40F1aeaE312394bcf6c34530aCbC0e7df5EeE3a"
 
     },
     "chainId": 11155111
