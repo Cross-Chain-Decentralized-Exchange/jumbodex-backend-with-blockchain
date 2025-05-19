@@ -125,7 +125,11 @@ const listenToBurnEvents = async(): Promise<void> => {
 
       // const {args} = event;
 
-      const chainName: string = Object.entries(rawChains)?.find(([_, chain]) => chain?.chainId === targetChainId)?.[0] as string;
+      console.log("The raw chains are", rawChains);
+
+      
+
+      const chainName: string = Object.entries(rawChains)?.find(([_, chain]) => chain?.chainId === Number(targetChainId))?.[0] as string;
 
       console.log("The chainName we are getting is", chainName);
 
