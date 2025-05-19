@@ -125,9 +125,11 @@ const listenToBurnEvents = async(): Promise<void> => {
 
       // const {args} = event;
 
-      console.log("The raw chains are", rawChains);
+      // console.log("The raw chains are", rawChains);
 
-      
+    
+      console.log("The amount we are getting from burn event is", amount);
+
 
       const chainName: string = Object.entries(rawChains)?.find(([_, chain]) => chain?.chainId === Number(targetChainId))?.[0] as string;
 
@@ -135,7 +137,8 @@ const listenToBurnEvents = async(): Promise<void> => {
 
       const message = ethers.solidityPackedKeccak256(
         ["address", "address", "uint256", "string", "address"],
-        [originalToken, destination, amount, burnTxHash, chains[chainName].contracts!.bridgeVault]
+        // [originalToken, destination, amount, burnTxHash, chains[chainName].contracts!.bridgeVault]
+        [originalToken, destination, BigInt(1000000), burnTxHash, chains[chainName].contracts!.bridgeVault]
       );
       // const message = ethers.solidityPackedKeccak256(
       //   ["address", "address", "uint256", "uint256", "string", "address"],
@@ -152,6 +155,8 @@ const listenToBurnEvents = async(): Promise<void> => {
       const signer = wallet.connect(sourceProvider);
 
 
+
+
       const vault = new ethers.Contract(
         // chains[destination].contracts!.bridgeVault,
         chains[chainName].contracts!.bridgeVault,
@@ -162,7 +167,8 @@ const listenToBurnEvents = async(): Promise<void> => {
       const tx = await vault.unlockToken(
         originalToken,
         destination,
-        amount,
+        // amount,
+        BigInt(1000000),
         // nonce,
         burnTxHash,
         signature
