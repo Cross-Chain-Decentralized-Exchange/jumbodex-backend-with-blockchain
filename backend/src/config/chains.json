@@ -23,7 +23,7 @@
 
     "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
     "contracts": {
-      "bridgeVault" : "0xD8CAf48121dFc47D17b13E14b029c2AdBD0F7BB2"
+      "bridgeVault" : "0x3C909b0D8DEA88352116527ef714EE9BCE4b602B"
 
     },
     "chainId": 11155111
