@@ -120,6 +120,9 @@ const listenToBurnEvents = async(): Promise<void> => {
 
     const burnTxHash = event?.log?.transactionHash;
 
+      console.log("the process burns set value is from line 122", processingBurns)
+
+
         if (processingBurns.has(burnTxHash)) {
             console.log("⚠️ Already processing this burnTxHash:", burnTxHash);
             return;
@@ -131,6 +134,8 @@ const listenToBurnEvents = async(): Promise<void> => {
 
       
       processingBurns.add(burnTxHash);
+
+      console.log("the process burns set value is from line 135", processingBurns)
 
       const provider = new ethers.JsonRpcProvider(chains["jumbochain"].rpc);
 
