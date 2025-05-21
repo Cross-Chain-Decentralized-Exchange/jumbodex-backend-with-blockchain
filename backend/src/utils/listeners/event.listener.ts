@@ -20,7 +20,7 @@ const chains: ChainsConfig = rawChains;
 
 
 
-const startListenersForAllChains = (): void => {
+const startListenersForAllChains = async(): Promise<void> => {
 
   try {
 
@@ -33,14 +33,14 @@ const startListenersForAllChains = (): void => {
           console.error(`❌ Failed to start listener for ${chainKey}:`, err.message);
 
         });
+      }
+    });
 
-        await listenToBurnEvents().catch((err) => {
+    await listenToBurnEvents().catch((err) => {
 
           console.log("❌ Failed to start listener for Burn Events", err)
 
         })
-      }
-    });
     
   } catch (error) {
 
