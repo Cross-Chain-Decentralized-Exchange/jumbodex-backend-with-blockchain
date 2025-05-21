@@ -9,7 +9,7 @@ console.log("🟢 Environment:", process.env.NODE_ENV || "development");
 (async () => {
   try {
     // Start all chain listeners
-    startListenersForAllChains();
+    // startListenersForAllChains();
 
     // Optional: display relayer address
     if (process.env.JUMBO_RELAYER_PK) {
