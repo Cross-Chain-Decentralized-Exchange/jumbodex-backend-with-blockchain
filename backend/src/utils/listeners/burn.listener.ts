@@ -119,6 +119,10 @@ const listenToBurnEvents = async(): Promise<void> => {
 
     const burnTxHash = event?.log?.transactionHash;
 
+    const nonce = event?.log?.nonce;
+
+    console.log("The current nonce is", nonce);
+
     try {
       // const nonce = event?.args?.nonce?.toNumber(); // if emitted
       // const nonce = BigInt(5);
