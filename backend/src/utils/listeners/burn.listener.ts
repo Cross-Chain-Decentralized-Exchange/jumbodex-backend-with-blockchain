@@ -112,11 +112,23 @@ const listenToBurnEvents = async(): Promise<void> => {
     provider
   );
 
+  const processingBurns = new Set<string>();
+
+
   contract.on("Burned", async (sender, wrappedToken, amount, destination, targetChainId, event) => {
+
+    const burnTxHash = event?.log?.transactionHash;
+
     try {
       // const nonce = event?.args?.nonce?.toNumber(); // if emitted
       // const nonce = BigInt(5);
-      const burnTxHash = event?.log?.transactionHash;
+
+          if (processingBurns.has(burnTxHash)) {
+            console.log("⚠️ Already processing this burnTxHash:", burnTxHash);
+            return;
+            }
+      processingBurns.add(burnTxHash);
+
       const provider = new ethers.JsonRpcProvider(chains["jumbochain"].rpc);
 
       const contract = new ethers.Contract(chains['jumbochain'].contracts!.jumboBridge, JumboBridgeABI, provider);
@@ -176,6 +188,11 @@ const listenToBurnEvents = async(): Promise<void> => {
       console.log("✅ Unlocked original token on source chain");
     } catch (err) {
       console.error("❌ Failed to unlock token:", err);
+    }
+    finally{
+
+      processingBurns?.delete(burnTxHash);
+
     }
   });
 
