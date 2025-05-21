@@ -113,24 +113,23 @@ const listenToBurnEvents = async(): Promise<void> => {
   );
 
   const processingBurns = new Set<string>();
+  
 
 
   contract.on("Burned", async (sender, wrappedToken, amount, destination, targetChainId, event) => {
 
     const burnTxHash = event?.log?.transactionHash;
 
-    const nonce = event?.log?.nonce;
+        if (processingBurns.has(burnTxHash)) {
+            console.log("⚠️ Already processing this burnTxHash:", burnTxHash);
+            return;
+        }else{
 
-    console.log("The current nonce is", nonce);
-
-    try {
+            try {
       // const nonce = event?.args?.nonce?.toNumber(); // if emitted
       // const nonce = BigInt(5);
 
-          if (processingBurns.has(burnTxHash)) {
-            console.log("⚠️ Already processing this burnTxHash:", burnTxHash);
-            return;
-            }
+      
       processingBurns.add(burnTxHash);
 
       const provider = new ethers.JsonRpcProvider(chains["jumbochain"].rpc);
@@ -198,6 +197,11 @@ const listenToBurnEvents = async(): Promise<void> => {
       processingBurns?.delete(burnTxHash);
 
     }
+
+
+        }
+
+  
   });
 
   // const events = await contract?.queryFilter("Burned");
