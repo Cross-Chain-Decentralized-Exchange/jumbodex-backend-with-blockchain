@@ -152,25 +152,43 @@ const listenToBurnEvents = async(): Promise<void> => {
         
       }
 
+      // const leave = keccak256(Buffer.concat([
+
+      //   Buffer.from(eventDetails?.amount?.toString()),
+      //   Buffer.from(eventDetails?.wrappedToken?.replace(/^0x/, ''), 'hex'),
+      //   Buffer.from(eventDetails?.sender?.replace(/^0x/, ''), 'hex'),
+      //   Buffer.from(eventDetails?.destination?.replace(/^0x/, ''), 'hex'),
+      //   Buffer.from(eventDetails?.targetChainId?.replace(/^0x/, ''), 'hex'),
+      
+      
+      // ]));
+
+      // const merkleTree = new MerkleTree(Array?.from(leave), keccak256, {sortPairs: true});
+      // const merkleRoot = merkleTree?.getRoot()?.toString("hex");
+      // const proof = merkleTree?.getHexProof(leave[0]?.toString());
+
+
+      // console.log("Merkle Tree", merkleTree);
+      // console.log("Merkle Root", merkleRoot);
+      // console.log("Generated Proof", proof);
+
+
       const leave = keccak256(Buffer.concat([
+  Buffer.from(BigInt(eventDetails?.amount || '0').toString(16).padStart(64, '0'), 'hex'),
+  Buffer.from((eventDetails?.wrappedToken || '').toString().replace(/^0x/, ''), 'hex'),
+  Buffer.from((eventDetails?.sender || '').toString().replace(/^0x/, ''), 'hex'),
+  Buffer.from((eventDetails?.destination || '').toString().replace(/^0x/, ''), 'hex'),
+  Buffer.from(eventDetails?.targetChainId.toString(16).padStart(64, '0'), 'hex'),
+]));
 
-        Buffer.from(eventDetails?.amount?.toString()),
-        Buffer.from(eventDetails?.wrappedToken?.replace(/^0x/, ''), 'hex'),
-        Buffer.from(eventDetails?.sender?.replace(/^0x/, ''), 'hex'),
-        Buffer.from(eventDetails?.destination?.replace(/^0x/, ''), 'hex'),
-        Buffer.from(eventDetails?.targetChainId?.replace(/^0x/, ''), 'hex'),
-      
-      
-      ]));
+const leaves = [leave];
+const merkleTree = new MerkleTree(leaves, keccak256, { sortPairs: true });
+const merkleRoot = merkleTree.getRoot().toString("hex");
+const proof = merkleTree.getHexProof(leave);
 
-      const merkleTree = new MerkleTree(Array?.from(leave), keccak256, {sortPairs: true});
-      const merkleRoot = merkleTree?.getRoot()?.toString("hex");
-      const proof = merkleTree?.getHexProof(leave[0]?.toString());
-
-
-      console.log("Merkle Tree", merkleTree);
-      console.log("Merkle Root", merkleRoot);
-      console.log("Generated Proof", proof);
+console.log("Merkle Tree", merkleTree);
+console.log("Merkle Root", merkleRoot);
+console.log("Generated Proof", proof);
 
       const message = ethers.solidityPackedKeccak256(
         ["address", "address", "uint256", "string", "address"],
