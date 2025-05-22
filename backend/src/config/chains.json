@@ -2,7 +2,7 @@
   "jumbochain": {
     "rpc": "https://testnode.jumbochain.org",
     "contracts": {
-      "jumboBridge": "0xea79677D4043b6E49964eeB7349b3fCefa6A6c79"
+      "jumboBridge": "0x1889187A82e076C8e3e7fB748bf272f662E40875"
     },
     "chainId": 234
   },
