@@ -96,6 +96,9 @@ import { getProvider } from "../providers/web3.providers";
 
 import { configDotenv } from "dotenv";
 import { ChainConfig } from "../../../types/types";
+import keccak256 from "keccak256";
+
+import {MerkleTree} from "merkletreejs";
 
 configDotenv();
 
@@ -138,6 +141,36 @@ const listenToBurnEvents = async(): Promise<void> => {
       const chainName: string = Object.entries(rawChains)?.find(([_, chain]) => chain?.chainId === Number(targetChainId))?.[0] as string;
 
       console.log("The chainName we are getting is", chainName);
+
+      const eventDetails = {
+
+        sender,
+        wrappedToken,
+        amount,
+        destination,
+        targetChainId,
+        
+      }
+
+      const leave = keccak256(Buffer.concat([
+
+        Buffer.from(eventDetails?.amount?.toString()),
+        Buffer.from(eventDetails?.wrappedToken?.replace(/^0x/, ''), 'hex'),
+        Buffer.from(eventDetails?.sender?.replace(/^0x/, ''), 'hex'),
+        Buffer.from(eventDetails?.destination?.replace(/^0x/, ''), 'hex'),
+        Buffer.from(eventDetails?.targetChainId?.replace(/^0x/, ''), 'hex'),
+      
+      
+      ]));
+
+      const merkleTree = new MerkleTree(Array?.from(leave), keccak256, {sortPairs: true});
+      const merkleRoot = merkleTree?.getRoot()?.toString("hex");
+      const proof = merkleTree?.getHexProof(leave[0]?.toString());
+
+
+      console.log("Merkle Tree", merkleTree);
+      console.log("Merkle Root", merkleRoot);
+      console.log("Generated Proof", proof);
 
       const message = ethers.solidityPackedKeccak256(
         ["address", "address", "uint256", "string", "address"],

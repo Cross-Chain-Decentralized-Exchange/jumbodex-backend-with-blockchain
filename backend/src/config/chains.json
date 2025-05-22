@@ -12,7 +12,7 @@
     "rpc": "https://testnet.evm.nodes.onflow.org",
     "contracts": {
 
-      "bridgeVault": "0xfcAf67e25a8Cb674Dd6Fd1C032F692A8D3479933"
+      "bridgeVault": "0xf87927A6526EE663ec7295c221F2C04a9899d9cb"
 
     },
     "chainId": 545
