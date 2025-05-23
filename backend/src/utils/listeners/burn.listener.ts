@@ -149,8 +149,29 @@ const listenToBurnEvents = async(): Promise<void> => {
       // );
 
       const wallet = new ethers.Wallet(process.env.JUMBO_RELAYER_PK!);
+      const wallet2 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_2!);
+      const wallet3 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_3!);
+      const wallet4 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_4!);
+      const wallet5 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_5!);
       // const signature = await wallet.signMessage(ethers.arrayify(message));
-      const signature = await wallet.signMessage(ethers.getBytes(message));
+
+      const signatures = await Promise.all([
+
+            wallet.signMessage(ethers.getBytes(message)),
+            wallet2.signMessage(ethers.getBytes(message)),
+            wallet3.signMessage(ethers.getBytes(message)),
+            wallet4.signMessage(ethers.getBytes(message)),
+            wallet5.signMessage(ethers.getBytes(message)),
+
+      ]);
+
+      console.log("The resulted signatures array is", signatures);
+
+      // const signature = await wallet.signMessage(ethers.getBytes(message));
+      // const signature2 = await wallet2.signMessage(ethers.getBytes(message));
+      // const signature3 = await wallet3.signMessage(ethers.getBytes(message));
+      // const signature4 = await wallet4.signMessage(ethers.getBytes(message));
+      // const signature5 = await wallet5.signMessage(ethers.getBytes(message));
 
       // Submit unlock tx to source chain vault
       // const sourceProvider = getProvider(destination);
@@ -173,7 +194,7 @@ const listenToBurnEvents = async(): Promise<void> => {
         amount,
         // nonce,
         burnTxHash,
-        signature
+        signatures
       );
       await tx.wait();
 
