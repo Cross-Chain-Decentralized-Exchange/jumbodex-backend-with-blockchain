@@ -216,13 +216,8 @@ console.log("Generated Proof", proof);
 
       ]);
 
-      console.log("The resulted signatures array is", signatures);
+      // console.log("The resulted signatures array is", signatures);
 
-      // const signature = await wallet.signMessage(ethers.getBytes(message));
-      // const signature2 = await wallet2.signMessage(ethers.getBytes(message));
-      // const signature3 = await wallet3.signMessage(ethers.getBytes(message));
-      // const signature4 = await wallet4.signMessage(ethers.getBytes(message));
-      // const signature5 = await wallet5.signMessage(ethers.getBytes(message));
 
       // Submit unlock tx to source chain vault
       // const sourceProvider = getProvider(destination);
