@@ -19,6 +19,8 @@
     "ethers": "^6.13.5",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
+    "keccak256": "^1.0.6",
+    "merkletreejs": "^0.5.2",
     "mongoose": "^8.13.2",
     "morgan": "^1.10.0",
     "pg": "^8.15.5",
