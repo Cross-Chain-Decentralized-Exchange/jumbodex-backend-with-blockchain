@@ -206,7 +206,7 @@ console.log("Generated Proof", proof);
       const wallet5 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_5!);
       // const signature = await wallet.signMessage(ethers.arrayify(message));
 
-      const signatures = await Promise.all([
+      const signatures = await Promise.allSettled([
 
             wallet.signMessage(ethers.getBytes(message)),
             wallet2.signMessage(ethers.getBytes(message)),
