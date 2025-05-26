@@ -199,54 +199,59 @@ console.log("Generated Proof", proof);
       //   [originalToken, destination, amount, nonce , burnTxHash, chains["flow"].contracts!.bridgeVault]
       // );
 
-      const wallet = new ethers.Wallet(process.env.JUMBO_RELAYER_PK!);
-      const wallet2 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_2!);
-      const wallet3 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_3!);
-      const wallet4 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_4!);
-      const wallet5 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_5!);
-      // const signature = await wallet.signMessage(ethers.arrayify(message));
+      // const wallet = new ethers.Wallet(process.env.JUMBO_RELAYER_PK!);
+      // const wallet2 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_2!);
+      // const wallet3 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_3!);
+      // const wallet4 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_4!);
+      // const wallet5 = new ethers.Wallet(process.env.JUMBO_RELAYER_PK_5!);
+      // // const signature = await wallet.signMessage(ethers.arrayify(message));
 
-      const signatures = await Promise.all([
+      // const signatures = await Promise.all([
 
-            wallet.signMessage(ethers.getBytes(message)),
-            wallet2.signMessage(ethers.getBytes(message)),
-            wallet3.signMessage(ethers.getBytes(message)),
-            wallet4.signMessage(ethers.getBytes(message)),
-            wallet5.signMessage(ethers.getBytes(message)),
+      //       wallet.signMessage(ethers.getBytes(message)),
+      //       wallet2.signMessage(ethers.getBytes(message)),
+      //       wallet3.signMessage(ethers.getBytes(message)),
+      //       wallet4.signMessage(ethers.getBytes(message)),
+      //       wallet5.signMessage(ethers.getBytes(message)),
 
-      ]);
+      // ]);
 
-      console.log("The resulted signatures array is", signatures);
+      // console.log("The resulted signatures array is", signatures);
 
-//       function signWithEnvKey(envKey: string | undefined, label: string) {
-//     return new Promise<string>(async (resolve, reject) => {
-//         try {
-//             if (!envKey) throw new Error(`Missing private key for ${label}`);
-//             const wallet = new ethers.Wallet(envKey);
-//             const signature = await wallet.signMessage(ethers.getBytes(message));
-//             resolve(signature);
-//         } catch (err) {
-//             reject(`Error signing with ${label}: ${err}`);
-//         }
-//     });
-// }
+      const signWithEnvKey = (envKey: string | undefined, label: string) => {
+    return new Promise<string>(async (resolve, reject) => {
+        try {
+            // if (!envKey) throw new Error(`Missing private key for ${label}`);
+            const wallet = new ethers.Wallet(envKey!);
+            const signature = await wallet.signMessage(ethers.getBytes(message));
+            resolve(signature);
+        } catch (err) {
+            reject(`Error signing with ${label}: ${err}`);
+        }
+    });
+}
 
-// const signatures = await Promise.allSettled([
-//     signWithEnvKey(process.env.JUMBO_RELAYER_PK, "JUMBO_RELAYER_PK"),
-//     signWithEnvKey(process.env.JUMBO_RELAYER_PK_2, "JUMBO_RELAYER_PK_2"),
-//     signWithEnvKey(process.env.JUMBO_RELAYER_PK_3, "JUMBO_RELAYER_PK_3"),
-//     signWithEnvKey(process.env.JUMBO_RELAYER_PK_4, "JUMBO_RELAYER_PK_4"),
-//     signWithEnvKey(process.env.JUMBO_RELAYER_PK_5, "JUMBO_RELAYER_PK_5"),
-// ]);
+const signaturesObjects = await Promise.allSettled([
+    signWithEnvKey(process.env.JUMBO_RELAYER_PK_1, "JUMBO_RELAYER_PK"),
+    signWithEnvKey(process.env.JUMBO_RELAYER_PK_2, "JUMBO_RELAYER_PK_2"),
+    signWithEnvKey(process.env.JUMBO_RELAYER_PK_3, "JUMBO_RELAYER_PK_3"),
+    signWithEnvKey(process.env.JUMBO_RELAYER_PK_4, "JUMBO_RELAYER_PK_4"),
+    signWithEnvKey(process.env.JUMBO_RELAYER_PK_5, "JUMBO_RELAYER_PK_5"),
+]);
 
-// console.log("The resulted signatures array is", signatures);
+console.log("The resulted signatures array is", signaturesObjects);
+
+const signatures = signaturesObjects?.filter((signature) => signature?.status === "fulfilled")?.map((signature) => signature.value);
+
+console.log("The signatures we are getting is", signatures);
+
 
 
 
       // Submit unlock tx to source chain vault
       // const sourceProvider = getProvider(destination);
 
-      // const wallet = new ethers.Wallet(process.env.JUMBO_RELAYER_PK!);
+      const wallet = new ethers.Wallet(process.env.JUMBO_RELAYER_PK!);
       const sourceProvider = getProvider(chainName);
       const signer = wallet.connect(sourceProvider);
 
