@@ -216,7 +216,7 @@ console.log("Generated Proof", proof);
 
       ]);
 
-      // console.log("The resulted signatures array is", signatures);
+      console.log("The resulted signatures array is", signatures);
 
 
       // Submit unlock tx to source chain vault
