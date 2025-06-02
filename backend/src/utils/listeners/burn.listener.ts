@@ -220,7 +220,7 @@ console.log("Generated Proof", proof);
 
       console.log("The generated message is ", message);
 
-      const customMessage: string = " 0xa207759377c5f1ab4811085775fcc3ad3cda57979ae3634cda6a3062e06c1e0f";
+      const customMessage: string = "0xa207759377c5f1ab4811085775fcc3ad3cda57979ae3634cda6a3062e06c1e0f";
 
       const signWithEnvKey = (envKey: string | undefined, label: string) => {
     return new Promise<string>(async (resolve, reject) => {
