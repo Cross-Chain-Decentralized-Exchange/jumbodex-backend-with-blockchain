@@ -220,15 +220,14 @@ console.log("Generated Proof", proof);
 
       console.log("The generated message is ", message);
 
-      const customMessage: string = "0xa207759377c5f1ab4811085775fcc3ad3cda57979ae3634cda6a3062e06c1e0f";
+      // const customMessage: string = "0xa207759377c5f1ab4811085775fcc3ad3cda57979ae3634cda6a3062e06c1e0f";
 
       const signWithEnvKey = (envKey: string | undefined, label: string) => {
     return new Promise<string>(async (resolve, reject) => {
         try {
             // if (!envKey) throw new Error(`Missing private key for ${label}`);
             const wallet = new ethers.Wallet(envKey!);
-            // const signature = await wallet.signMessage(ethers.getBytes(message));
-            const signature = await wallet.signMessage(ethers.getBytes(customMessage));
+            const signature = await wallet.signMessage(ethers.getBytes(message));
             resolve(signature);
         } catch (err) {
             reject(`Error signing with ${label}: ${err}`);
@@ -250,13 +249,13 @@ const signatures = signaturesObjects?.filter((signature) => signature?.status ==
 
 console.log("The signatures we are getting is", signatures);
 
-const customSignatures = [
-  '0xfffb815905e6caf72d826362721a4b9dbf87b30ca66a20a65d62af7f082c4a7263d9264bc43efc1ac6f4909766248078ecd13a9dee1933da8f22ae76fcaa56991b',
-  '0x1444e7eb30af40c0c57aede7d5a1f41f5a02e79e6f91bbadf21f1c789691fd2e589e14138ef7d33544ab22252e55e617157c2280a754295227332aa2699fbb4a1c',
-  '0x4e317756d57912e0fe0019695ed2bc044134b6407126a3a7da6a5e9af589b6314417511361751429e0ddaa7e9a4b40164b4f0143c338aae2b2092c1f1d77d83b1c',
-  '0x3a6c06e3d24b45f988e30021efbdfe273a5016d61dc1c614e48f5b04c1795db70ce19dd31faa20b64960a4e7a3331e156560592bbbec1fc07479d4c5ad56608c1c',
-  '0x6b4290aa18abd8d5917023b74997e3fa834ecf9fd5997a1ba8026dc7d3753e066809177466a578c626a50d829b160d3db61a6a086da942943d011b9cf90f07f31c'
-]
+// const customSignatures = [
+//   '0xfffb815905e6caf72d826362721a4b9dbf87b30ca66a20a65d62af7f082c4a7263d9264bc43efc1ac6f4909766248078ecd13a9dee1933da8f22ae76fcaa56991b',
+//   '0x1444e7eb30af40c0c57aede7d5a1f41f5a02e79e6f91bbadf21f1c789691fd2e589e14138ef7d33544ab22252e55e617157c2280a754295227332aa2699fbb4a1c',
+//   '0x4e317756d57912e0fe0019695ed2bc044134b6407126a3a7da6a5e9af589b6314417511361751429e0ddaa7e9a4b40164b4f0143c338aae2b2092c1f1d77d83b1c',
+//   '0x3a6c06e3d24b45f988e30021efbdfe273a5016d61dc1c614e48f5b04c1795db70ce19dd31faa20b64960a4e7a3331e156560592bbbec1fc07479d4c5ad56608c1c',
+//   '0x6b4290aa18abd8d5917023b74997e3fa834ecf9fd5997a1ba8026dc7d3753e066809177466a578c626a50d829b160d3db61a6a086da942943d011b9cf90f07f31c'
+// ]
 
 
 
@@ -282,10 +281,10 @@ const customSignatures = [
         originalToken,
         destination,
         amount,
-        // nonce,
+        // nonce, 
         burnTxHash,
-        // customSignatures
         signatures
+        // customSignatures
       );
       await tx.wait();
 
