@@ -220,12 +220,15 @@ console.log("Generated Proof", proof);
 
       console.log("The generated message is ", message);
 
+      const customMessage: string = " 0xa207759377c5f1ab4811085775fcc3ad3cda57979ae3634cda6a3062e06c1e0f";
+
       const signWithEnvKey = (envKey: string | undefined, label: string) => {
     return new Promise<string>(async (resolve, reject) => {
         try {
             // if (!envKey) throw new Error(`Missing private key for ${label}`);
             const wallet = new ethers.Wallet(envKey!);
-            const signature = await wallet.signMessage(ethers.getBytes(message));
+            // const signature = await wallet.signMessage(ethers.getBytes(message));
+            const signature = await wallet.signMessage(ethers.getBytes(customMessage));
             resolve(signature);
         } catch (err) {
             reject(`Error signing with ${label}: ${err}`);
@@ -281,8 +284,8 @@ const customSignatures = [
         amount,
         // nonce,
         burnTxHash,
-        customSignatures
-        // signatures
+        // customSignatures
+        signatures
       );
       await tx.wait();
 
