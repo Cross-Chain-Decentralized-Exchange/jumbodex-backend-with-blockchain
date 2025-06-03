@@ -45,7 +45,7 @@ model BlockTracker {
 
 model TransactionTracker {
   id              Int      @id @default(autoincrement())
-  tranasctionHash String      @unique
+  transactionHash String      @unique
   nonce           Int
   amount          Int
   status TransactionStatus @default(submitted)
