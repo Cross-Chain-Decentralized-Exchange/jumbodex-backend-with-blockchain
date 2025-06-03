@@ -4,43 +4,59 @@
 // Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
-
-
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
   // output   = "../src/generated/prisma"
-   binaryTargets = ["native", "debian-openssl-3.0.x"]
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
   // directUrl = env("DIRECT_URL")
   shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
 }
 
 model UserBridgeStats {
-  id                    Int      @id @default(autoincrement())
-  userAddress           String   
-  totalBridged          String   @default("0")
-  lastToken             String?
-  sourceChainId         Int?
-  destinationChainId    Int?
-  lastNonce             Int?
-  lastTxHash            String?
-  lastUpdated           DateTime @default(now())
-  lastProcessedNonce    Int      @default(0)
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
+  id                 Int      @id @default(autoincrement())
+  userAddress        String
+  totalBridged       String   @default("0")
+  lastToken          String?
+  sourceChainId      Int?
+  destinationChainId Int?
+  lastNonce          Int?
+  lastTxHash         String?
+  lastUpdated        DateTime @default(now())
+  lastProcessedNonce Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
   @@unique([userAddress, sourceChainId])
 }
 
 model BlockTracker {
-  id        Int    @id @default(autoincrement())
-  chainKey  String @unique
+  id        Int      @id @default(autoincrement())
+  chainKey  String   @unique
   lastBlock Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   deletedAt DateTime @default(now())
+}
+
+model TransactionTracker {
+  id              Int      @id @default(autoincrement())
+  tranasctionHash String      @unique
+  nonce           Int
+  amount          Int
+  status TransactionStatus @default(submitted)
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+}
+
+enum TransactionStatus{
+
+  submitted
+  pending
+  success
+
 }
