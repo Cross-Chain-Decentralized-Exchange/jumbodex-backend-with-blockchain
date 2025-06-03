@@ -152,9 +152,11 @@ export const getTransactionStatus = async(req: Request, res: Response): Promise<
 
 }
 
-export const updateTransactionHash = async(req: Request, res: Response, transactionHash: string, status: TransactionStatus): Promise<void> => {
+export const updateTransactionHash = async(req: Request, res: Response): Promise<void> => {
 
     try {
+
+        const {transactionHash , status}: {transactionHash: string , status: TransactionStatus} = req.body;
 
         if(!transactionHash){
 
