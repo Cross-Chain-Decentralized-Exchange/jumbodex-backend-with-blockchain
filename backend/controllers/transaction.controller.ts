@@ -28,7 +28,7 @@ export const addNewTransaction = async(req: Request, res: Response): Promise<voi
 
             data: {
 
-                amount,
+                amount: amount,
                 transactionHash,
                 nonce,
                 status: TransactionStatus?.submitted
