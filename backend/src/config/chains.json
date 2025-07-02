@@ -2,7 +2,7 @@
   "jumbochain": {
     "rpc": "https://testnode.jumbochain.org",
     "contracts": {
-      "jumboBridge": "0xdc1C48CB67e93380BCEa78281AC29508978ceE81"
+      "jumboBridge": "0xEC32040AA36e8bAeD73bec913f4b38F111AF64a2"
     },
     "chainId": 234
   },
@@ -12,7 +12,7 @@
     "rpc": "https://flow-testnet.g.alchemy.com/v2/dX7qPI6RPy9jYTvIWZm0bsNy7MSheD3O",
     "contracts": {
 
-      "bridgeVault": "0xeC6556826bd80703eF94508B79899069Ff65c65E"
+      "bridgeVault": "0xEF774EF66F2FCb87608979ddcE8F2F24A38c0Bee"
 
     },
     "chainId": 545
@@ -23,7 +23,7 @@
 
     "rpc": "https://sepolia.infura.io/v3/da0535b7baf142e7b46b0ee8b747fcb2",
     "contracts": {
-      "bridgeVault" : "0xd22A4bE63F04Dc5BCD6B2801c164a464E5C1663E"
+      "bridgeVault" : "0x647c0deB9AAEadEE27C01ed752435f7c4d5A0C62"
       
     },
     "chainId": 11155111
