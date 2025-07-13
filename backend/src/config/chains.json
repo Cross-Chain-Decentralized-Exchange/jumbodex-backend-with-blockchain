@@ -23,7 +23,7 @@
 
     "rpc": "https://sepolia.infura.io/v3/da0535b7baf142e7b46b0ee8b747fcb2",
     "contracts": {
-      "bridgeVault" : "0xfB2c1AAbA812C6F25Cb056D48B0B3104befc2B92"
+      "bridgeVault" : "0xC665b7BE0F013cB878FC488AbF572CA710bf23d7"
       
     },
     "chainId": 11155111
