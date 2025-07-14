@@ -2,7 +2,7 @@
   "jumbochain": {
     "rpc": "https://testnode.jumbochain.org",
     "contracts": {
-      "jumboBridge": "0x2cA95CfecF9Ad4A597db430d74C8aDa64Df84071"
+      "jumboBridge": "0xd814D56c4dc67ccC28492E0fB37014e370E99dee"
     },
     "chainId": 234
   },
@@ -23,7 +23,7 @@
 
     "rpc": "https://sepolia.infura.io/v3/da0535b7baf142e7b46b0ee8b747fcb2",
     "contracts": {
-      "bridgeVault" : "0xC665b7BE0F013cB878FC488AbF572CA710bf23d7"
+      "bridgeVault" : "0x09E5896BB85C207ab9eb4EA38d9739F8D8a2d04a"
       
     },
     "chainId": 11155111
